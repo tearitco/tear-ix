@@ -55,8 +55,11 @@ TEAR-IX/
 ### Quick Start (Build)
 
 ```bash
-# Install live-build (Ubuntu/Debian)
-sudo apt-get install live-build
+# Install all dependencies (interactive)
+sudo ./install_deps.sh
+
+# Or manually:
+# sudo apt-get install live-build live-boot live-config grub-efi-amd64 ...
 
 # Build the ISO
 make iso        # or: ./iso/scripts/build_iso.sh
@@ -303,8 +306,10 @@ TEAR-IX includes an automated reporting framework that generates HTML dashboards
 ```bash
 ./reports/monitor.sh &         # Watches source, auto-regenerates on changes
 ```
-
 ### Report Dashboard
+
+**Live at: https://tearitco.github.io/tear-ix/**
+
 Open `reports/index.html` in a browser for the dashboard linking to:
 
 | Report | Description |
