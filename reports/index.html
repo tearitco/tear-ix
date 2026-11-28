@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAR-IX Reports Dashboard</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #eaeaea;
+            min-height: 100vh; padding: 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+        header { text-align: center; padding: 40px 0; border-bottom: 2px solid #FFCC00; margin-bottom: 40px; }
+        .logo { font-size: 3rem; font-weight: 800; background: linear-gradient(135deg, #FFCC00, #FFD700, #DC143C); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .tagline { color: #D2B48C; margin-top: 10px; font-size: 1.2rem; }
+        .meta { color: #8892b0; margin-top: 10px; }
+        .dashboard { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
+        .report-card {
+            background: rgba(22, 33, 62, 0.9); border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 16px; padding: 32px; text-decoration: none; color: inherit;
+            transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+        }
+        .report-card:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(255,204,0,0.2); border-color: #FFCC00; }
+        .report-icon { font-size: 3rem; margin-bottom: 16px; display: block; }
+        .report-title { color: #FFCC00; font-size: 1.5rem; margin-bottom: 8px; }
+        .report-desc { color: #8892b0; line-height: 1.6; margin-bottom: 16px; }
+        .report-meta { display: flex; gap: 16px; font-size: 0.85rem; color: #D2B48C; }
+        .report-tag { background: rgba(255,204,0,0.1); padding: 4px 12px; border-radius: 20px; font-weight: 600; }
+        footer { text-align: center; padding: 40px; color: #8892b0; border-top: 1px solid rgba(255,204,0,0.1); margin-top: 60px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TEAR-IX</div>
+            <div class="tagline">tear-ix ; by tear-it co</div>
+            <div class="meta">Reports Dashboard • Version: 00.00 (Jammy Jelly)</div>
+        </header>
+        <main>
+            <div class="dashboard">
+                <a href="roadmap_20261127_034206.html" class="report-card">
+                    <span class="report-icon">🗺️</span>
+                    <div class="report-title">Roadmap & Project Status</div>
+                    <div class="report-desc">Complete phase breakdown, task tracking, current status overview, and quick action commands. Shows all 6 phases from Foundation to Release.</div>
+                    <div class="report-meta">
+                        <span class="report-tag">Phases: 6</span>
+                        <span class="report-tag">Tasks: 28</span>
+                        <span class="report-tag">Complete: 8</span>
+                    </div>
+                </a>
+                <a href="dependencies_20261127_034206.html" class="report-card">
+                    <span class="report-icon">🔧</span>
+                    <div class="report-title">Build Dependencies</div>
+                    <div class="report-desc">System tools, live-build packages, branding assets, external dependencies (RVLV_EMUL), and ready-to-run installation commands for each category.</div>
+                    <div class="report-meta">
+                        <span class="report-tag">Core Tools: 7/8</span>
+                        <span class="report-tag">Live-Build: 13 missing</span>
+                        <span class="report-tag">Branding: 3/8</span>
+                    </div>
+                </a>
+                <a href="build_status_20261127_034206.html" class="report-card">
+                    <span class="report-icon">📊</span>
+                    <div class="report-title">Build Artifacts Status</div>
+                    <div class="report-desc">Live inventory of ISO builds, directory structure, verified boot tests, git history, and next build targets with prerequisites.</div>
+                    <div class="report-meta">
+                        <span class="report-tag">ISOs: 26</span>
+                        <span class="report-tag">Boot Tests: 4/6 PASS</span>
+                        <span class="report-tag">Latest: 17MB</span>
+                    </div>
+                </a>
+            </div>
+        </main>
+        <footer>
+            TEAR-IX v00.00 — Custom Ubuntu 22.04 Jammy Jelly Remix — RPG Fantasy Themed
+        </footer>
+    </div>
+</body>
+</html>

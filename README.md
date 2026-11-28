@@ -47,6 +47,7 @@ TEAR-IX/
 │   └── assets/
 ├── packages/               # Custom .deb packages (TEAR-IX branding, etc.)
 ├── docs/                   # Design docs, build guides, porting notes
+├── reports/                # HTML reports (dashboard, roadmap, deps, build status)
 ├── Makefile                # Top-level build orchestration
 └── AGENTS.md               # Agent workflow / constraints
 ```
@@ -281,6 +282,38 @@ Key visual elements:
 - **Potion bottles** in the installer UI
 - **Quill pen** for text cursor and progress indicators
 - **Fairy dust sparkles** for splash animation
+
+---
+
+## Reports & Monitoring
+
+TEAR-IX includes an automated reporting framework that generates HTML dashboards for build status, dependencies, and project roadmap.
+
+### Quick Status
+```bash
+./reports/status.sh          # CLI status summary
+```
+
+### Generate Reports
+```bash
+./reports/generate_reports.sh  # Creates/updates all HTML reports
+```
+
+### Auto-Monitor (Background)
+```bash
+./reports/monitor.sh &         # Watches source, auto-regenerates on changes
+```
+
+### Report Dashboard
+Open `reports/index.html` in a browser for the dashboard linking to:
+
+| Report | Description |
+|--------|-------------|
+| **Roadmap** | 6-phase plan, 28 tasks with progress tracking |
+| **Dependencies** | System tools, live-build packages, branding assets |
+| **Build Status** | ISO inventory, boot test results, git history |
+
+Reports are timestamped and regenerated on each build/monitor cycle.
 
 ---
 

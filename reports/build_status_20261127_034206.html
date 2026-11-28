@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAR-IX Build Status - TEAR-IX Reports</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #eaeaea;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #FFCC00;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFCC00, #FFD700, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tagline { color: #D2B48C; margin-top: 5px; font-size: 1.1rem; }
+        .meta { color: #8892b0; font-size: 0.9rem; margin-top: 10px; }
+        .card {
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: #FFCC00;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+            display: flex; align-items: center; gap: 10px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,204,0,0.1); }
+        th { color: #FFCC00; font-weight: 600; }
+        tr:hover { background: rgba(255,204,0,0.03); }
+        .badge {
+            display: inline-block; padding: 4px 10px; border-radius: 20px;
+            font-size: 0.75rem; font-weight: 600; text-transform: uppercase;
+        }
+        .badge-ok { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+        .badge-warn { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .badge-error { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+        .badge-info { background: rgba(96, 165, 250, 0.2); color: #60a5fa; }
+        .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; }
+        .stat-card {
+            background: rgba(255,204,0,0.05); border-radius: 12px; padding: 20px;
+            border: 1px solid rgba(255,204,0,0.15);
+        }
+        .stat-label { color: #8892b0; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; }
+        .stat-value { font-size: 2rem; font-weight: 700; color: #FFCC00; margin-top: 8px; }
+        .stat-sub { color: #D2B48C; font-size: 0.9rem; margin-top: 4px; }
+        .artifact-list { list-style: none; }
+        .artifact-item {
+            display: flex; justify-content: space-between; align-items: center;
+            padding: 12px; background: rgba(255,204,0,0.03); margin: 8px 0;
+            border-radius: 8px; border-left: 3px solid #FFCC00;
+        }
+        .artifact-info { display: flex; flex-direction: column; gap: 2px; }
+        .artifact-name { font-weight: 500; }
+        .artifact-meta { color: #8892b0; font-size: 0.8rem; font-family: monospace; }
+        .artifact-size { color: #4ade80; font-weight: 600; }
+        footer { text-align: center; padding: 30px; color: #8892b0; font-size: 0.85rem; border-top: 1px solid rgba(255,204,0,0.1); margin-top: 40px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TEAR-IX</div>
+            <div class="tagline">tear-ix ; by tear-it co</div>
+            <div class="meta">Build Artifacts Status • Generated: 2026-11-27 03:42:07 • Version: 00.00 (Jammy Jelly)</div>
+        </header>
+        <main>
+            <div class="card">
+                <h2>📊 Build Statistics</h2>
+                <div class="status-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Total ISO Builds</div>
+                        <div class="stat-value">22</div>
+                        <div class="stat-sub">in iso/build/</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Latest ISO Size</div>
+                        <div class="stat-value">10M</div>
+                        <div class="stat-sub">2026-11-01 20:41</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Shipped ISO</div>
+                        <div class="stat-value">38M</div>
+                        <div class="stat-sub">ship/tear-ix_uefi.iso</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">RISC-V Initramfs</div>
+                        <div class="stat-value">3.0K</div>
+                        <div class="stat-sub">riscv/build/initramfs.cpio</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>💿 ISO Build Artifacts (iso/build/)</h2>
+                <ul class="artifact-list">
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc.iso</span>
+                            <span class="artifact-meta">Nov 1</span>
+                        </div>
+                        <span class="artifact-size">10M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix.iso</span>
+                            <span class="artifact-meta">Nov 1</span>
+                        </div>
+                        <span class="artifact-size">17M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_fullboot3.iso</span>
+                            <span class="artifact-meta">Oct 30</span>
+                        </div>
+                        <span class="artifact-size">33M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_fullboot2.iso</span>
+                            <span class="artifact-meta">Oct 30</span>
+                        </div>
+                        <span class="artifact-size">17M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_fullboot.iso</span>
+                            <span class="artifact-meta">Oct 30</span>
+                        </div>
+                        <span class="artifact-size">17M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_tearix.iso</span>
+                            <span class="artifact-meta">Oct 26</span>
+                        </div>
+                        <span class="artifact-size">26M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_uefi.iso</span>
+                            <span class="artifact-meta">Oct 24</span>
+                        </div>
+                        <span class="artifact-size">81M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_fixed.iso</span>
+                            <span class="artifact-meta">Oct 24</span>
+                        </div>
+                        <span class="artifact-size">81M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_final.iso</span>
+                            <span class="artifact-meta">Oct 24</span>
+                        </div>
+                        <span class="artifact-size">81M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_v6.iso</span>
+                            <span class="artifact-meta">Oct 23</span>
+                        </div>
+                        <span class="artifact-size">156M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_v5.iso</span>
+                            <span class="artifact-meta">Oct 23</span>
+                        </div>
+                        <span class="artifact-size">156M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_v4.iso</span>
+                            <span class="artifact-meta">Oct 23</span>
+                        </div>
+                        <span class="artifact-size">155M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_v3.iso</span>
+                            <span class="artifact-meta">Oct 23</span>
+                        </div>
+                        <span class="artifact-size">156M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_v2.iso</span>
+                            <span class="artifact-meta">Oct 23</span>
+                        </div>
+                        <span class="artifact-size">161M</span>
+                    </li>
+                    <li class="artifact-item">
+                        <div class="artifact-info">
+                            <span class="artifact-name">tear-ix_poc_uefi.iso</span>
+                            <span class="artifact-meta">Oct 23</span>
+                        </div>
+                        <span class="artifact-size">161M</span>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h2>🏗️ Build Directory Structure</h2>
+                <table>
+                    <thead><tr><th>Path</th><th>Type</th><th>Status</th><th>Description</th></tr></thead>
+                    <tbody>
+                        <tr><td>iso/build/iso-root/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>ISO filesystem root (EFI, live, boot/grub)</td></tr>
+                        <tr><td>iso/build/minimal/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>Minimal embedded build output</td></tr>
+                        <tr><td>iso/build/poc_live/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>Proof-of-concept live build</td></tr>
+                        <tr><td>iso/build/poc/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>POC chroot structure</td></tr>
+                        <tr><td>riscv/build/initramfs/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>RISC-V initramfs source tree</td></tr>
+                        <tr><td>riscv/build/initramfs.cpio</td><td>File</td><td><span class="badge badge-ok">Exists</span></td><td>RISC-V initramfs (3KB)</td></tr>
+                        <tr><td>riscv/stubs/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>rvemu stub headers</td></tr>
+                        <tr><td>ship/</td><td>Directory</td><td><span class="badge badge-ok">Exists</span></td><td>Release artifacts</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>✅ Verified Boot Tests</h2>
+                <table>
+                    <thead><tr><th>Test</th><th>Command</th><th>Status</th><th>Last Verified</th></tr></thead>
+                    <tbody>
+                        <tr><td>x86_64 UEFI Boot (Headless)</td><td><code>qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -cdrom ship/tear-ix_uefi.iso -nographic</code></td><td><span class="badge badge-ok">PASS</span></td><td>2026-10-29 (README)</td></tr>
+                        <tr><td>Minimal Embedded Boot</td><td><code>qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -drive file=iso/build/minimal/tear-ix-minimal.img -nographic</code></td><td><span class="badge badge-ok">PASS</span></td><td>2026-11-01 (build log)</td></tr>
+                        <tr><td>GRUB Menu Display</td><td>Visual verification of 3 variants</td><td><span class="badge badge-ok">PASS</span></td><td>2026-10-29</td></tr>
+                        <tr><td>BusyBox Shell Access</td><td>Root prompt reached</td><td><span class="badge badge-ok">PASS</span></td><td>2026-10-29</td></tr>
+                        <tr><td>RISC-V rvemu Boot</td><td><code>make riscv</code></td><td><span class="badge badge-error">BLOCKED</span></td><td>Needs RVLV buildroot kernel</td></tr>
+                        <tr><td>GUI Variant Boot</td><td>XFCE desktop</td><td><span class="badge badge-error">NOT BUILT</span></td><td>Phase 2/3 required</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🔄 Recent Build History (Git)</h2>
+                <table>
+                    <thead><tr><th>Commit</th><th>Date</th><th>Message</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>bc7f05a</code></td><td>2026-11-04</td><td>chore: remove accidentally committed initramfs symlinks</td></tr>
+                        <tr><td><code>947514b</code></td><td>2026-11-04</td><td>feat: add minimal embedded build (~15MB EFI stub kernel + BusyBox CLI)</td></tr>
+                        <tr><td><code>a6c9ffe</code></td><td>2026-11-02</td><td>docs: clarify USB installer requires sudo</td></tr>
+                        <tr><td><code>3c422c3</code></td><td>2026-11-02</td><td>feat: add USB installer script and update .gitignore</td></tr>
+                        <tr><td><code>c765f7f</code></td><td>2026-11-01</td><td>docs: add timeout wrapper for QEMU boot test</td></tr>
+                        <tr><td><code>ea9d706</code></td><td>2026-11-01</td><td>docs: add QEMU graphics test command to README</td></tr>
+                        <tr><td><code>a0ce9e4</code></td><td>2026-11-01</td><td>docs: document boot variants in Makefile help</td></tr>
+                        <tr><td><code>42a323c</code></td><td>2026-11-01</td><td>feat: add multi-variant GRUB menu (server/desktop/riscv)</td></tr>
+                        <tr><td><code>0d2b0f9</code></td><td>2026-11-01</td><td>docs: add QEMU boot verification proof to README</td></tr>
+                        <tr><td><code>713fc47</code></td><td>2026-10-31</td><td>feat: add livfedesk installer and full boot ISO support</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🎯 Next Build Targets</h2>
+                <table>
+                    <thead><tr><th>Target</th><th>Command</th><th>Prerequisites</th><th>Est. Effort</th></tr></thead>
+                    <tbody>
+                        <tr><td>Live-build ISO</td><td><code>lb build</code> (in iso/)</td><td>live-build pkg, config/, hooks/</td><td>Medium (Phase 2)</td></tr>
+                        <tr><td>GUI ISO</td><td><code>make iso VARIANT=gui</code></td><td>Phase 2 + 3, XFCE pkgs, theme</td><td>High</td></tr>
+                        <tr><td>Installer ISO</td><td><code>make iso VARIANT=gui</code> + Calamares</td><td>Phase 4, Calamares config</td><td>High</td></tr>
+                        <tr><td>RISC-V ISO</td><td><code>make riscv</code></td><td>RVLV buildroot kernel built</td><td>Medium (external)</td></tr>
+                        <tr><td>CI Pipeline</td><td>GitHub Actions</td><td>YAML workflow, runners</td><td>Low</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+        <footer>
+            TEAR-IX v00.00 — Build Status Report
+        </footer>
+    </div>
+</body>
+</html>

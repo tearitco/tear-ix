@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{TITLE}} - TEAR-IX Reports</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #eaeaea;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #FFCC00;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFCC00, #FFD700, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tagline { color: #D2B48C; margin-top: 5px; font-size: 1.1rem; }
+        .meta { color: #8892b0; font-size: 0.9rem; margin-top: 10px; }
+        .card {
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: #FFCC00;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .card h3 { color: #D2B48C; margin: 16px 0 8px; font-size: 1.1rem; }
+        .status-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+        .status-item {
+            background: rgba(255,204,0,0.05);
+            border-left: 4px solid #FFCC00;
+            padding: 16px;
+            border-radius: 8px;
+        }
+        .status-item.crimson { border-left-color: #DC143C; }
+        .status-item.purple { border-left-color: #9370DB; }
+        .status-item.tan { border-left-color: #D2B48C; }
+        .status-label { font-size: 0.85rem; color: #8892b0; text-transform: uppercase; letter-spacing: 0.5px; }
+        .status-value { font-size: 1.1rem; font-weight: 600; margin-top: 4px; }
+        .status-value.ok { color: #4ade80; }
+        .status-value.warn { color: #fbbf24; }
+        .status-value.error { color: #f87171; }
+        .status-value.info { color: #60a5fa; }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,204,0,0.1); }
+        th { color: #FFCC00; font-weight: 600; }
+        tr:hover { background: rgba(255,204,0,0.03); }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-done { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+        .badge-wip { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .badge-todo { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+        .badge-blocked { background: rgba(96, 165, 250, 0.2); color: #60a5fa; }
+        .progress-bar { height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; margin-top: 8px; }
+        .progress-fill { height: 100%; background: linear-gradient(90deg, #FFCC00, #DC143C); border-radius: 4px; transition: width 0.3s; }
+        .roadmap-phase { margin-bottom: 24px; }
+        .phase-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+        .phase-title { color: #FFCC00; font-size: 1.2rem; }
+        .phase-progress { color: #8892b0; }
+        .task-list { list-style: none; }
+        .task-item { display: flex; align-items: center; gap: 12px; padding: 10px; background: rgba(255,204,0,0.03); margin: 8px 0; border-radius: 8px; border-left: 3px solid transparent; }
+        .task-item.done { border-left-color: #4ade80; }
+        .task-item.wip { border-left-color: #fbbf24; }
+        .task-item.todo { border-left-color: #f87171; }
+        .task-item.blocked { border-left-color: #60a5fa; }
+        .task-checkbox { width: 20px; height: 20px; border: 2px solid #FFCC00; border-radius: 4px; flex-shrink: 0; }
+        .task-checkbox.done { background: #4ade80; border-color: #4ade80; }
+        .task-name { flex: 1; }
+        .task-desc { color: #8892b0; font-size: 0.85rem; margin-top: 2px; }
+        .dep-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,204,0,0.1); }
+        .dep-name { font-weight: 500; }
+        .dep-status { font-size: 0.85rem; }
+        footer { text-align: center; padding: 30px; color: #8892b0; font-size: 0.85rem; border-top: 1px solid rgba(255,204,0,0.1); margin-top: 40px; }
+        .accordion { cursor: pointer; }
+        .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
+        .accordion.open + .accordion-content { max-height: 1000px; }
+        .icon { display: inline-block; width: 1.2em; height: 1.2em; vertical-align: middle; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TEAR-IX</div>
+            <div class="tagline">tear-ix ; by tear-it co</div>
+            <div class="meta">{{TITLE}} • Generated: {{TIMESTAMP}} • Version: 00.00 (Jammy Jelly)</div>
+        </header>
+        <main>
+            {{CONTENT}}
+        </main>
+        <footer>
+            TEAR-IX v00.00 — Custom Ubuntu 22.04 Jammy Jelly Remix — RPG Fantasy Themed
+        </footer>
+    </div>
+    <script>
+        document.querySelectorAll('.accordion').forEach(btn => {
+            btn.addEventListener('click', () => btn.classList.toggle('open'));
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TEAR-IX Build Dependencies - TEAR-IX Reports</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+            color: #eaeaea;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container { max-width: 1200px; margin: 0 auto; }
+        header {
+            text-align: center;
+            padding: 30px 0;
+            border-bottom: 2px solid #FFCC00;
+            margin-bottom: 30px;
+        }
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #FFCC00, #FFD700, #DC143C);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .tagline { color: #D2B48C; margin-top: 5px; font-size: 1.1rem; }
+        .meta { color: #8892b0; font-size: 0.9rem; margin-top: 10px; }
+        .card {
+            background: rgba(22, 33, 62, 0.9);
+            border: 1px solid rgba(255, 204, 0, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        .card h2 {
+            color: #FFCC00;
+            margin-bottom: 16px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+        th, td { padding: 12px; text-align: left; border-bottom: 1px solid rgba(255,204,0,0.1); }
+        th { color: #FFCC00; font-weight: 600; }
+        tr:hover { background: rgba(255,204,0,0.03); }
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+        .badge-ok { background: rgba(74, 222, 128, 0.2); color: #4ade80; }
+        .badge-missing { background: rgba(248, 113, 113, 0.2); color: #f87171; }
+        .badge-warn { background: rgba(251, 191, 36, 0.2); color: #fbbf24; }
+        .dep-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid rgba(255,204,0,0.1); }
+        .dep-name { font-weight: 500; }
+        .dep-version { color: #8892b0; font-family: monospace; }
+        .dep-status { font-size: 0.85rem; }
+        .section { margin-bottom: 24px; }
+        .section-title { color: #DC143C; font-size: 1.1rem; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+        footer { text-align: center; padding: 30px; color: #8892b0; font-size: 0.85rem; border-top: 1px solid rgba(255,204,0,0.1); margin-top: 40px; }
+        code { background: rgba(255,204,0,0.1); padding: 2px 6px; border-radius: 4px; font-family: monospace; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">TEAR-IX</div>
+            <div class="tagline">tear-ix ; by tear-it co</div>
+            <div class="meta">Build Dependencies Report • Generated: 2026-11-27 03:42:07 • Version: 00.00 (Jammy Jelly)</div>
+        </header>
+        <main>
+            <div class="card">
+                <h2>🔧 System Build Tools</h2>
+                <table>
+                    <thead><tr><th>Tool</th><th>Required For</th><th>Status</th><th>Version / Path</th></tr></thead>
+                    <tbody>
+                        <tr><td>grub-mkimage</td><td>GRUB EFI binary (BOOTX64.EFI)</td><td><span class="badge badge-ok">✓ Installed</span></td><td>/usr/bin/grub-mkimage</td></tr>
+                        <tr><td>genisoimage</td><td>ISO creation (El Torito EFI)</td><td><span class="badge badge-ok">✓ Installed</span></td><td>/usr/bin/genisoimage</td></tr>
+                        <tr><td>qemu-system-x86_64</td><td>Boot testing (UEFI + graphics)</td><td><span class="badge badge-ok">✓ Installed</span></td><td>/usr/bin/qemu-system-x86_64</td></tr>
+                        <tr><td>python3</td><td>ESP image builder (build_esp.py)</td><td><span class="badge badge-ok">✓ Installed</span></td><td>/usr/bin/python3</td></tr>
+                        <tr><td>cpio</td><td>Initramfs creation</td><td><span class="badge badge-ok">✓ Installed</span></td><td>/usr/bin/cpio</td></tr>
+                        <tr><td>live-build</td><td>Proper chroot-based ISO builds</td><td><span class="badge badge-missing">✗ Missing</span></td><td>apt: live-build (3.0~a57)</td></tr>
+                        <tr><td>OVMF.fd</td><td>UEFI firmware for QEMU</td><td><span class="badge badge-ok">✓ Present</span></td><td>/usr/share/ovmf/OVMF.fd</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>📦 live-build Phase Dependencies</h2>
+                <p style="color: #8892b0; margin-bottom: 16px;">Required when switching from manual build_iso.sh to live-build (Phase 2)</p>
+                <table>
+                    <thead><tr><th>Package</th><th>Purpose</th><th>Variant</th><th>Status</th></tr></thead>
+                    <tbody>
+                        <tr><td>live-build</td><td>Core build system</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>live-boot</td><td>Live system boot scripts</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>live-config</td><td>Live system configuration</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>grub-efi-amd64</td><td>GRUB EFI bootloader</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>grub-efi-amd64-bin</td><td>GRUB EFI binaries</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>linux-image-generic</td><td>Ubuntu kernel</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>busybox</td><td>Init replacement</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>syslinux</td><td>BIOS boot support</td><td>All</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>xfce4</td><td>Desktop environment</td><td>GUI</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>lightdm</td><td>Display manager</td><td>GUI</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>calamares</td><td>Graphical installer</td><td>GUI</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>riscv64-linux-gnu-gcc</td><td>RISC-V cross-compiler</td><td>RISC-V</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                        <tr><td>qemu-system-riscv64</td><td>RISC-V emulation</td><td>RISC-V</td><td><span class="badge badge-missing">Missing</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🎨 Branding & Theme Dependencies</h2>
+                <table>
+                    <thead><tr><th>Asset</th><th>Status</th><th>Location</th><th>Notes</th></tr></thead>
+                    <tbody>
+                        <tr><td>Logo (SVG)</td><td><span class="badge badge-ok">✓ Done</span></td><td>branding/logos/tear-ix-logo.svg</td><td>Shield/seal motif</td></tr>
+                        <tr><td>Logo (ASCII)</td><td><span class="badge badge-ok">✓ Done</span></td><td>branding/logos/tear-ix-logo.txt</td><td>For console/MOTD</td></tr>
+                        <tr><td>Logo (Shell)</td><td><span class="badge badge-ok">✓ Done</span></td><td>branding/logos/tear-ix-logo.sh</td><td>Colorized terminal</td></tr>
+                        <tr><td>GRUB Theme</td><td><span class="badge badge-warn">Partial</span></td><td>bootloader/grub.cfg</td><td>Inline colors only</td></tr>
+                        <tr><td>GTK Theme</td><td><span class="badge badge-missing">✗ Missing</span></td><td>branding/themes/</td><td>Needed for GUI</td></tr>
+                        <tr><td>Wallpapers</td><td><span class="badge badge-missing">✗ Missing</span></td><td>branding/assets/</td><td>RPG fantasy art</td></tr>
+                        <tr><td>Plymouth Splash</td><td><span class="badge badge-missing">✗ Missing</span></td><td>branding/assets/</td><td>Boot animation</td></tr>
+                        <tr><td>LightDM Greeter</td><td><span class="badge badge-missing">✗ Missing</span></td><td>branding/themes/</td><td>Login screen</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>🔗 External Dependencies</h2>
+                <table>
+                    <thead><tr><th>Dependency</th><th>Purpose</th><th>Status</th><th>Action Required</th></tr></thead>
+                    <tbody>
+                        <tr><td>RVLV_EMUL (../1.RVEM/RVLV_EMUL)</td><td>rvemu stubs, buildroot kernel</td><td><span class="badge badge-warn">Partial</span></td><td>Build buildroot for RISC-V kernel</td></tr>
+                        <tr><td>rvemu binary</td><td>RISC-V emulator</td><td><span class="badge badge-warn">Needs Build</span></td><td>Run build.sh in RVLV_EMUL</td></tr>
+                        <tr><td>TEARIT-HQ livedesk</td><td>Desktop variant source</td><td><span class="badge badge-warn">Script Ready</span></td><td>install_livfedesk.sh downloads</td></tr>
+                        <tr><td>Ubuntu 22.04 (Jammy) Repos</td><td>Base packages</td><td><span class="badge badge-ok">Available</span></td><td>Standard apt sources</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="card">
+                <h2>📋 Installation Commands</h2>
+                <div class="section">
+                    <div class="section-title">🔧 Core Build Tools</div>
+                    <pre style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; overflow-x: auto;"><code>sudo apt-get update
+sudo apt-get install -y \
+    live-build live-boot live-config \
+    grub-efi-amd64 grub-efi-amd64-bin \
+    linux-image-generic busybox syslinux \
+    genisoimage qemu-system-x86_64 ovmf \
+    python3 cpio</code></pre>
+                </div>
+                <div class="section">
+                    <div class="section-title">🖥️ GUI Variant Extras</div>
+                    <pre style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; overflow-x: auto;"><code>sudo apt-get install -y \
+    xfce4 xfce4-goodies lightdm \
+    calamares calamares-settings-ubuntu \
+    plymouth plymouth-theme-ubuntu-logo</code></pre>
+                </div>
+                <div class="section">
+                    <div class="section-title">🔮 RISC-V Cross-Compile</div>
+                    <pre style="background: rgba(0,0,0,0.3); padding: 16px; border-radius: 8px; overflow-x: auto;"><code>sudo apt-get install -y \
+    gcc-riscv64-linux-gnu g++-riscv64-linux-gnu \
+    qemu-system-riscv64 \
+    device-tree-compiler</code></pre>
+                </div>
+            </div>
+        </main>
+        <footer>
+            TEAR-IX v00.00 — Build Dependencies Report
+        </footer>
+    </div>
+</body>
+</html>
