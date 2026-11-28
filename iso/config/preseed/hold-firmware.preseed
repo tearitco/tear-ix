@@ -1,0 +1,3 @@
+# Preseed to hold linux-firmware before installation
+d-i pkgsel/hold_packages string linux-firmware
+d-i pkgsel/include string linux-image-5.15.0-204-generic

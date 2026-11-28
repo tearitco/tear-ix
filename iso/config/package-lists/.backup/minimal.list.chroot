@@ -1,0 +1,5 @@
+# TEAR-IX Minimal variant (kernel installed via hook)
+live-boot
+live-config
+grub-efi-amd64-bin
+busybox-static

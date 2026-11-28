@@ -1,0 +1,67 @@
+#!/bin/sh
+# TEAR-IX XFCE desktop hook
+# Configures XFCE with RPG fantasy theming
+
+set -e
+
+echo ">>> Configuring XFCE desktop..."
+
+# XFCE panel config
+mkdir -p /etc/xdg/xfce4/panel
+cat > /etc/xdg/xfce4/panel/default.xml << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xfce4-panel" version="1.0">
+  <property name="panels" type="array">
+    <value type="int">1</value>
+    <value type="string">panel-1</value>
+  </property>
+  <property name="plugins" type="array">
+    <value type="string">whiskermenu</value>
+    <value type="string">separator</value>
+    <value type="string">pager</value>
+    <value type="string">tasklist</value>
+    <value type="string">separator</value>
+    <value type="string">systray</value>
+    <value type="string">pulseaudio</value>
+    <value type="string">clock</value>
+    <value type="string">actions</value>
+  </property>
+</channel>
+EOF
+
+# XFCE settings
+mkdir -p /etc/xdg/xfce4/xfconf/xfce-perchannel-xml
+cat > /etc/xdg/xfce4/xfconf/xfce-perchannel-xml/xsettings.xml << 'EOF'
+<?xml version="1.0" encoding="UTF-8"?>
+<channel name="xsettings" version="1.0">
+  <property name="Net" type="empty">
+    <property name="ThemeName" type="string" value="Adwaita-dark"/>
+    <property name="IconThemeName" type="string" value="Adwaita"/>
+    <property name="CursorThemeName" type="string" value="Adwaita"/>
+  </property>
+</channel>
+EOF
+
+# LightDM config
+mkdir -p /etc/lightdm
+cat > /etc/lightdm/lightdm.conf << 'EOF'
+[Seat:*]
+greeter-session=lightdm-gtk-greeter
+user-session=xfce
+autologin-user=live
+autologin-user-timeout=0
+EOF
+
+# LightDM GTK greeter config
+cat > /etc/lightdm/lightdm-gtk-greeter.conf << 'EOF'
+[greeter]
+theme-name = Adwaita-dark
+icon-theme-name = Adwaita
+font-name = Sans 11
+background = /usr/share/backgrounds/tear-ix/wallpaper.png
+position = 50%,center 50%,center
+clock-format = %H:%M
+indicators = ~host;~spacer;~clock;~spacer;~session;~a11y;~power
+EOF
+
+echo ">>> XFCE desktop configured"

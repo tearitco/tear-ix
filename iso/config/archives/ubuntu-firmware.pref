@@ -1,0 +1,52 @@
+# Exclude broken linux-firmware sub-packages
+Package: linux-firmware-xilinx-ap1302
+Pin: release *
+Pin-Priority: -1
+
+Package: dahdi-firmware-nonfree
+Pin: release *
+Pin-Priority: -1
+
+Package: linux-firmware-xilinx-vcu
+Pin: release *
+Pin-Priority: -1
+
+Package: bluez-firmware
+Pin: release *
+Pin-Priority: -1
+
+Package: firmware-ast
+Pin: release *
+Pin-Priority: -1
+
+Package: nouveau-firmware
+Pin: release *
+Pin-Priority: -1
+
+Package: libfishcamp1
+Pin: release *
+Pin-Priority: -1
+
+Package: libsbigudrv2
+Pin: release *
+Pin-Priority: -1
+
+Package: prism2-usb-firmware-installer
+Pin: release *
+Pin-Priority: -1
+
+Package: ixo-usb-jtag
+Pin: release *
+Pin-Priority: -1
+
+Package: firmware-ath9k-htc
+Pin: release *
+Pin-Priority: -1
+
+Package: indi-dsi
+Pin: release *
+Pin-Priority: -1
+
+Package: hdmi2usb-fx2-firmware
+Pin: release *
+Pin-Priority: -1

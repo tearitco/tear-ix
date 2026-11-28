@@ -1,0 +1,17 @@
+#!/bin/sh
+# Install kernel without recommends to avoid broken linux-firmware deps
+
+set -e
+
+echo ">>> Installing kernel without recommends..."
+
+# Install specific kernel version without recommends
+apt-get update
+apt-get install -y --no-install-recommends \
+    linux-image-5.15.0-204-generic \
+    linux-headers-5.15.0-204-generic
+
+# Hold linux-firmware to prevent it from being pulled in
+apt-mark hold linux-firmware 2>/dev/null || true
+
+echo ">>> Kernel installed"

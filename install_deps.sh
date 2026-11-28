@@ -31,7 +31,7 @@ apt-get install -y \
     busybox \
     syslinux \
     genisoimage \
-    qemu-system-x86_64 \
+    qemu-system-x86 \
     ovmf \
     python3 \
     cpio \

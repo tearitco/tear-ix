@@ -1,0 +1,92 @@
+#!/bin/sh
+# Create a single super-dummy package that provides ALL problematic firmware packages
+# Runs early in chroot to avoid broken linux-firmware deps
+
+set -e
+
+echo ">>> Creating super-dummy firmware package..."
+
+# Update apt cache
+apt-get update
+
+# Install equivs if not present
+apt-get install -y equivs
+
+# Create super-dummy package that provides ALL problematic packages
+cat > /tmp/super-dummy-firmware << 'EQEOF'
+Section: misc
+Priority: optional
+Standards-Version: 3.9.2
+Package: super-dummy-firmware
+Version: 1.0.0-dummy
+Maintainer: TEAR-IX <tear-ix@tear-it.co>
+Architecture: all
+Depends:
+Recommends:
+Suggests:
+Conflicts: linux-firmware, linux-firmware-xilinx-ap1302, dahdi-firmware-nonfree, linux-firmware-xilinx-vcu, bluez-firmware, firmware-ast, nouveau-firmware, libfishcamp1, libsbigudrv2, prism2-usb-firmware-installer, ixo-usb-jtag, firmware-ath9k-htc, indi-dsi, hdmi2usb-fx2-firmware
+Provides: linux-firmware, linux-firmware-xilinx-ap1302, dahdi-firmware-nonfree, linux-firmware-xilinx-vcu, bluez-firmware, firmware-ast, nouveau-firmware, libfishcamp1, libsbigudrv2, prism2-usb-firmware-installer, ixo-usb-jtag, firmware-ath9k-htc, indi-dsi, hdmi2usb-fx2-firmware
+Replaces: linux-firmware, linux-firmware-xilinx-ap1302, dahdi-firmware-nonfree, linux-firmware-xilinx-vcu, bluez-firmware, firmware-ast, nouveau-firmware, libfishcamp1, libsbigudrv2, prism2-usb-firmware-installer, ixo-usb-jtag, firmware-ath9k-htc, indi-dsi, hdmi2usb-fx2-firmware
+Description: Super-dummy firmware package for TEAR-IX
+ This single dummy package provides ALL problematic firmware packages
+ to satisfy kernel dependencies without pulling broken sub-packages
+ from Ubuntu 22.04 repos.
+EQEOF
+
+# Build the super-dummy package
+cd /tmp
+equivs-build super-dummy-firmware
+
+# Install using apt to register in apt database
+apt-get install -y ./super-dummy-firmware_1.0.0-dummy_all.deb
+
+# Hold it to prevent upgrades
+apt-mark hold super-dummy-firmware
+
+echo ">>> Super-dummy firmware package installed and held"
+
+# Also hold the individual packages to prevent them from being pulled
+for pkg in \
+    linux-firmware \
+    linux-firmware-xilinx-ap1302 \
+    dahdi-firmware-nonfree \
+    linux-firmware-xilinx-vcu \
+    bluez-firmware \
+    firmware-ast \
+    nouveau-firmware \
+    libfishcamp1 \
+    libsbigudrv2 \
+    prism2-usb-firmware-installer \
+    ixo-usb-jtag \
+    firmware-ath9k-htc \
+    indi-dsi \
+    hdmi2usb-fx2-firmware; do
+    apt-mark hold "$pkg" 2>/dev/null || true
+done
+
+echo ">>> All problematic packages held"
+
+echo ">>> Installing kernel without recommends..."
+apt-get update
+apt-get install -y --no-install-recommends \
+    linux-image-5.15.0-204-generic \
+    linux-headers-5.15.0-204-generic
+
+echo ">>> Kernel installed"
+
+echo ">>> Installing GRUB..."
+apt-get install -y --no-install-recommends \
+    grub-efi-amd64 \
+    grub-efi-amd64-bin \
+    grub-pc \
+    grub-pc-bin
+
+echo ">>> GRUB installed"
+
+echo ">>> Installing live-boot and live-config..."
+apt-get install -y --no-install-recommends \
+    live-boot \
+    live-config \
+    live-config-systemd
+
+echo ">>> live-boot installed"

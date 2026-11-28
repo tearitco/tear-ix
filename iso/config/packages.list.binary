@@ -6,5 +6,3 @@ grub-efi-amd64-bin
 grub-pc
 grub-pc-bin
 xorriso
-syslinux
-syslinux-efi

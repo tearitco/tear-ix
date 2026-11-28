@@ -1,0 +1,46 @@
+#!/bin/sh
+# TEAR-IX branding hook
+# Runs in chroot during build
+
+set -e
+
+echo ">>> Applying TEAR-IX branding..."
+
+# Install custom branding files
+mkdir -p /usr/share/tear-ix
+mkdir -p /usr/share/plymouth/themes/tear-ix
+mkdir -p /usr/share/backgrounds/tear-ix
+mkdir -p /etc/skel/.config/xfce4
+
+# Copy logo
+cp /usr/share/tear-ix/logo.svg /usr/share/tear-ix/logo.svg 2>/dev/null || true
+
+# Set hostname
+echo "tear-ix" > /etc/hostname
+
+# Configure hosts
+cat > /etc/hosts << 'EOF'
+127.0.0.1   localhost
+127.0.1.1   tear-ix
+::1         localhost ip6-localhost ip6-loopback
+ff02::1     ip6-allnodes
+ff02::2     ip6-allrouters
+EOF
+
+# Set default user (live user)
+usermod -c "TEAR-IX Live User" live 2>/dev/null || true
+
+# Configure sudo for live user (no password)
+echo "live ALL=(ALL) NOPASSWD:ALL" > /etc/sudoers.d/live
+chmod 440 /etc/sudoers.d/live
+
+# Set timezone
+echo "UTC" > /etc/timezone
+ln -sf /usr/share/zoneinfo/UTC /etc/localtime
+
+# Configure locale
+echo "en_US.UTF-8 UTF-8" > /etc/locale.gen
+locale-gen en_US.UTF-8
+update-locale LANG=en_US.UTF-8
+
+echo ">>> TEAR-IX branding applied"

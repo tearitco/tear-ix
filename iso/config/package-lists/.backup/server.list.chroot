@@ -1,0 +1,10 @@
+# TEAR-IX Server variant
+openssh-server
+htop
+iotop
+iftop
+sysstat
+rsyslog
+logrotate
+chrony
+ufw

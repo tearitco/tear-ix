@@ -1,0 +1,40 @@
+#!/bin/sh
+# TEAR-IX live-build configuration
+# Run: lb config (from iso/ directory)
+
+set -e
+
+lb config noauto \
+    --distribution jammy \
+    --debian-installer-distribution jammy \
+    --mirror-bootstrap http://archive.ubuntu.com/ubuntu \
+    --mirror-binary http://archive.ubuntu.com/ubuntu \
+    --mirror-chroot http://archive.ubuntu.com/ubuntu \
+    --archive-areas "main restricted universe multiverse" \
+    --debootstrap-options "--variant=minbase" \
+    --architecture amd64 \
+    --binary-images iso-hybrid \
+    --binary-filesystem iso9660 \
+    --bootappend-live "boot=live components quiet splash" \
+    --bootappend-live-failsafe "boot=live components noapic noapm nodma nomce nolapic nomodeset nosmp vga=normal" \
+    --apt-indices false \
+    --apt-recommends false \
+    --apt-secure true \
+    --apt-source-archives false \
+    --cache false \
+    --checksums sha256 \
+    --compression gzip \
+    --firmware-binary true \
+    --firmware-chroot true \
+    --iso-application "TEAR-IX" \
+    --iso-publisher "tear-it co" \
+    --iso-volume "TEARIXJAMMY" \
+    --iso-preparer "tear-ix ; by tear-it co" \
+    --linux-flavours generic \
+    --mode debian \
+    --security true \
+    --source false \
+    --system live \
+    --updates true \
+    --verbose \
+    "${@}"

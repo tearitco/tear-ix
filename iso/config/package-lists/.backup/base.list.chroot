@@ -1,0 +1,23 @@
+# TEAR-IX Base packages - minimal, no kernel deps
+busybox
+busybox-static
+vim-tiny
+less
+curl
+wget
+ca-certificates
+gnupg
+lsb-release
+network-manager
+wireless-tools
+wpasupplicant
+dosfstools
+e2fsprogs
+parted
+gdisk
+pciutils
+usbutils
+lshw
+dmidecode
+xz-utils
+zstd

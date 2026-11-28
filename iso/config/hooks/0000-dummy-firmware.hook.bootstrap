@@ -1,0 +1,42 @@
+#!/bin/sh
+# Create dummy linux-firmware package to satisfy kernel dependency
+# without pulling broken sub-packages
+
+set -e
+
+echo ">>> Creating dummy linux-firmware package..."
+
+# Install equivs if not present
+apt-get update
+apt-get install -y equivs
+
+# Create dummy package control file
+cat > /tmp/linux-firmware-dummy << 'EOF'
+Section: misc
+Priority: optional
+Standards-Version: 3.9.2
+Package: linux-firmware
+Version: 1.0.0-dummy
+Maintainer: TEAR-IX <tear-ix@tear-it.co>
+Architecture: all
+Depends:
+Recommends:
+Suggests:
+Conflicts: linux-firmware
+Provides: linux-firmware
+Description: Dummy linux-firmware package for TEAR-IX
+ This dummy package satisfies the kernel's dependency on linux-firmware
+ without pulling in the broken sub-packages from Ubuntu 22.04 repos.
+EOF
+
+# Build the dummy package
+cd /tmp
+equivs-build linux-firmware-dummy
+
+# Install the dummy package
+dpkg -i linux-firmware_1.0.0-dummy_all.deb
+
+# Hold it to prevent upgrades
+apt-mark hold linux-firmware
+
+echo ">>> Dummy linux-firmware installed and held"

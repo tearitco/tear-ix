@@ -1,0 +1,100 @@
+#!/bin/sh
+# TEAR-IX GRUB theme hook
+# Configures GRUB with RPG fantasy branding
+
+set -e
+
+echo ">>> Configuring GRUB theme..."
+
+# Create GRUB theme directory
+mkdir -p /boot/grub/themes/tear-ix
+
+# Create theme.txt
+cat > /boot/grub/themes/tear-ix/theme.txt << 'EOF'
+# TEAR-IX GRUB Theme
+# Colors: Gold (#FFCC00), Crimson (#DC143C), Tan (#D2B48C), Purple (#9370DB)
+
+desktop-image: ""
+desktop-color: "#1a1a2e"
+
+terminal-font: "Unifont Regular 16"
+
+# Menu styling
++ boot_menu {
+    left = 10%
+    top = 20%
+    width = 80%
+    height = 60%
+    item_font = "Unifont Regular 16"
+    item_color = "#eaeaea"
+    selected_item_color = "#FFCC00"
+    selected_item_font = "Unifont Bold 16"
+    icon_width = 48
+    icon_height = 48
+    item_padding = 10
+    item_spacing = 10
+    scrollbar = true
+    scrollbar_width = 10
+    scrollbar_thumb = "#FFCC00"
+    scrollbar_track = "#16213e"
+}
+
+# Progress bar
++ progress_bar {
+    id = "__timeout__"
+    left = 10%
+    top = 85%
+    width = 80%
+    height = 12
+    bg_color = "#16213e"
+    fg_color = "#FFCC00"
+    border_color = "#DC143C"
+    text = ""
+    text_color = "#FFCC00"
+    font = "Unifont Regular 12"
+}
+
+# Label
++ label {
+    left = 10%
+    top = 5%
+    width = 80%
+    height = 15%
+    text = "TEAR-IX Live - tear-ix ; by tear-it co"
+    font = "Unifont Bold 24"
+    color = "#FFCC00"
+    align = "center"
+}
+
+# Version label
++ label {
+    left = 10%
+    top = 12%
+    width = 80%
+    height = 8%
+    text = "Version 00.00 - Jammy Jellyfish"
+    font = "Unifont Regular 14"
+    color = "#D2B48C"
+    align = "center"
+}
+EOF
+
+# Create GRUB config with theme
+cat > /etc/default/grub << 'EOF'
+# TEAR-IX GRUB Configuration
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=10
+GRUB_DISTRIBUTOR="TEAR-IX"
+GRUB_CMDLINE_LINUX_DEFAULT="quiet splash"
+GRUB_CMDLINE_LINUX=""
+GRUB_THEME=/boot/grub/themes/tear-ix/theme.txt
+GRUB_GFXMODE=auto
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_DISABLE_OS_PROBER=true
+GRUB_DISABLE_SUBMENU=y
+EOF
+
+# Update GRUB
+update-grub 2>/dev/null || true
+
+echo ">>> GRUB theme configured"
