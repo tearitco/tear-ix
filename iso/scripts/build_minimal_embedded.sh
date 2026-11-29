@@ -80,20 +80,19 @@ echo "  Initrd: $(du -h "$BUILD_DIR/initrd" | cut -f1)"
 
 # 3. Create minimal FAT ESP image (just the kernel as EFI stub)
 echo "[3/4] Creating minimal ESP..."
-dd if=/dev/zero of="$BUILD_DIR/esp.img" bs=1M count=4 2>/dev/null
+dd if=/dev/zero of="$BUILD_DIR/esp.img" bs=1M count=16 2>/dev/null
 mkfs.fat -F16 -n "TEARIX" "$BUILD_DIR/esp.img" 2>/dev/null
 
 # Mount and copy kernel + initrd
 mkdir -p "$BUILD_DIR/mnt"
-if sudo mount -o loop "$BUILD_DIR/esp.img" "$BUILD_DIR/mnt" 2>/dev/null; then
+if mount -o loop "$BUILD_DIR/esp.img" "$BUILD_DIR/mnt" 2>/dev/null; then
     cp "$BUILD_DIR/vmlinuz" "$BUILD_DIR/mnt/vmlinuz"
     cp "$BUILD_DIR/initrd" "$BUILD_DIR/mnt/initrd"
-    sudo umount "$BUILD_DIR/mnt" 2>/dev/null
+    umount "$BUILD_DIR/mnt" 2>/dev/null
     rmdir "$BUILD_DIR/mnt" 2>/dev/null || true
     echo "  ESP: $(du -h "$BUILD_DIR/esp.img" | cut -f1)"
 else
     echo "ERROR: Cannot mount ESP image"
-    echo "  Try: echo 'root' | sudo -S mount -o loop $BUILD_DIR/esp.img $BUILD_DIR/mnt"
     exit 1
 fi
 
