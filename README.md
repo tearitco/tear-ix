@@ -1,328 +1,195 @@
-Duck-ai-image-2026-11-07-07-52.jpeg 💿
-💧
-# TEAR-IX - A Custom Ubuntu-Based ISO
+# TEAR-IX — Custom Ubuntu 22.04 Live ISO
 
-**Version:** TEAR-IX.00.00  
-**Codename:** "Jammy Jelly" (based on Ubuntu 22.04 LTS)  
-**Tagline:** `tear-ix ; by tear-it co`  
-**Theme:** RPG fantasy (shields, seals, potions, quills, fairy dust)  
-**Color Scheme:** Yellow (#FFD700), Red (#DC143C), Tan (#D2B48C), Purple (#9370DB)
+**TEAR-IX** is a minimal Ubuntu 22.04 (Jammy Jelly) derivative with RPG fantasy theming, BusyBox init, UEFI x86_64 support, and a planned RISC-V port.
 
----
+## Features
 
-## What Is TEAR-IX?
+| Feature | x86_64 | RISC-V |
+|---------|--------|--------|
+| UEFI Boot | ✅ GRUB2 | 🔄 Planned (GRUB2/U-Boot) |
+| Headless (BusyBox) | ✅ Working | 🔄 Stubs only |
+| GUI (XFCE + LightDM) | ✅ Working | 🔄 Planned |
+| Multi-arch ISO | 🔄 In Progress | 🔄 Planned |
+| Fantasy Theme | Gold/Crimson/Tan/Purple | Same |
 
-TEAR-IX is a hand-crafted, lightweight Ubuntu 22.04 (Jammy) variant that replaces
-the stock Ubuntu branding with an RPG fantasy theme. It is built using `live-build`
-and ships with BusyBox as the init system, giving it a minimal "lite" footprint
-while remaining installable via a standard ISO installer.
+## Color Palette (Branding)
 
-### Key Features
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Gold/Yellow | `#FFCC00` / `#FFD700` | Accents, highlights, text |
+| Crimson Red | `#DC143C` | Borders, buttons, alerts |
+| Tan/Brown | `#D2B48C` | Secondary text, backgrounds |
+| Royal Purple | `#9370DB` | Headers, panel backgrounds |
 
-- **UEFI-ready** — boots on modern x86_64 hardware via GRUB EFI + fallback
-- **BusyBox init** — replaces systemd with a lightweight init for minimal footprint
-- **Custom branding** — logo, splash, GRUB menu, wallpapers, and UI all themed
-  around RPG fantasy imagery
-- **RISC-V port** — uses rvemu stubs to run the same base on RISC-V hardware
-- **Install ISO** — hybrid ISO that works from USB/DVD, with installer support
+## Quick Start
 
-### Directory Layout
+### Download / Build
+
+```bash
+# Clone
+git clone https://github.com/TEARIT-HQ/TEAR-IX.git
+cd TEAR-IX
+
+# Build x86_64 GUI ISO (requires sudo)
+make iso-gui
+
+# Build x86_64 Headless ISO
+make iso
+
+# Build RISC-V (when ready)
+make riscv
+
+# Build multi-arch ISO (both x86_64 + RISC-V)
+make multiarch
+```
+
+### Write to USB
+
+```bash
+# Identify USB device (BE CAREFUL!)
+lsblk
+
+# Write ISO (hybrid - works for both UEFI and BIOS)
+sudo dd if=iso/build/tear-ix-gui.iso of=/dev/sdX bs=4M status=progress && sync
+```
+
+### Boot in QEMU (Testing)
+
+```bash
+# x86_64 UEFI
+qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd -cdrom iso/build/tear-ix-gui.iso -m 2G -vga std -display gtk
+
+# RISC-V (when available)
+make riscv  # builds and runs in rvemu
+```
+
+## ISO Variants
+
+| ISO | Size | Use Case |
+|-----|------|----------|
+| `tear-ix-gui.iso` | ~1.1GB | Full XFCE desktop, LightDM autologin |
+| `tear-ix.iso` | ~33MB | Headless BusyBox shell only |
+| `tear-ix-multiarch.iso` | ~2.2GB | Both x86_64 + RISC-V on one USB |
+
+## Directory Structure
 
 ```
 TEAR-IX/
-├── iso/                    # ISO build tree (live-build config)
-│   ├── config/             # live-build configuration (auto/config)
-│   ├── hooks/              # Build hooks (nightly customization scripts)
-│   ├── overlays/           # Filesystem overlays (squashfs content)
-│   ├── scripts/            # Post-install/build scripts
-│   └── build/              # Output artifacts (gitignored)
-├── riscv/                  # RISC-V port (borrows stubs from RVLV_EMUL)
-│   ├── rvemu/              # Symlink or fork of rvemu for RISC-V boot
-│   ├── stubs/              # Shared syscall/spawn_elf stubs
-│   └── build/
-├── bootloader/             # GRUB/EFISTUB bootloader config
-├── branding/               # Logos, themes, wallpapers, splash
-│   ├── logos/
-│   ├── themes/
-│   └── assets/
-├── packages/               # Custom .deb packages (TEAR-IX branding, etc.)
-├── docs/                   # Design docs, build guides, porting notes
-├── reports/                # HTML reports (dashboard, roadmap, deps, build status)
-├── Makefile                # Top-level build orchestration
-└── AGENTS.md               # Agent workflow / constraints
+├── iso/
+│   ├── config/           # live-build config (blocked by linux-firmware bug)
+│   ├── hooks/            # live-build hooks
+│   ├── overlays/         # Filesystem overlays
+│   ├── scripts/          # Build scripts
+│   │   ├── build_iso.sh      # Headless ISO builder (working)
+│   │   ├── build_gui_v2.sh   # GUI ISO builder (working)
+│   │   └── patch_liveboot.py # live-boot patches
+│   └── build/            # Build artifacts (gitignored)
+│       ├── tear-ix.iso           # Headless ISO
+│       ├── tear-ix-gui.iso       # GUI ISO
+│       ├── iso-root/             # Headless ISO root
+│       └── iso-root-gui/         # GUI ISO root
+├── riscv/
+│   ├── stubs/            # rvemu integration stubs
+│   ├── build/            # Build artifacts (gitignored)
+│   └── scripts/          # RISC-V build scripts
+├── branding/
+│   ├── wallpaper.svg     # TEAR-IX gradient wallpaper
+│   ├── theme-gtk3.css    # GTK3 theme
+│   ├── theme-gtk2.rc     # GTK2 theme
+│   └── xfwm4/            # XFWM4 window manager theme
+├── docs/
+│   ├── BUILD.md          # Detailed build instructions
+│   ├── ARCHITECTURE.md   # Multi-arch design
+│   ├── live-build-status.md  # live-build blocker docs
+│   └── roadmap.md        # Project roadmap
+├── ship/                 # Reference shipped ISOs
+├── Makefile              # Build commands
+└── AGENTS.md             # Agent workflow & constraints
 ```
 
-### Quick Start (Build)
+## Build Process Overview
 
+### x86_64 GUI ISO (Working)
+
+```
+1. debootstrap --variant=minbase jammy chroot-gui
+2. Install: linux-image-generic, live-boot, live-config, xfce4, lightdm, xorg, mesa, pulseaudio, network-manager, firefox, themes
+3. Configure: live user (autologin), LightDM, NetworkManager, XFCE panel, GTK/XFWM4 themes
+4. Create squashfs: mksquashfs chroot-gui filesystem.squashfs -comp xz
+5. Generate initramfs: mkinitramfs with live-boot hooks
+6. Build ISO: xorriso with GRUB EFI + ESP image
+7. Test: QEMU UEFI boot
+```
+
+### Key Scripts
+
+| Script | Purpose |
+|--------|---------|
+| `iso/scripts/build_iso.sh` | Headless ISO (BusyBox init, 33MB) |
+| `iso/scripts/build_gui_v2.sh` | GUI ISO (XFCE, 1.1GB) |
+| `iso/scripts/patch_liveboot.py` | Fixes live-boot switch_root issue |
+
+## Multi-Architecture ISO Design
+
+Single ISO with both x86_64 and RISC-V:
+
+```
+ESP (FAT32)
+├── EFI/BOOT/
+│   ├── BOOTX64.EFI       # x86_64 GRUB
+│   └── BOOTRISCV64.EFI   # RISC-V GRUB
+├── grub/grub.cfg         # Menu entries for both arches
+├── live/
+│   ├── vmlinuz-x86_64
+│   ├── initrd-x86_64.img
+│   ├── filesystem-x86_64.squashfs
+│   ├── vmlinuz-riscv64
+│   ├── initrd-riscv64.img
+│   └── filesystem-riscv64.squashfs
+```
+
+Each firmware loads its own EFI binary → GRUB → kernel/initrd/squashfs.
+
+## RISC-V Port
+
+**Status**: Scaffolding exists in `riscv/`, needs:
+- RISC-V kernel (buildroot or rvemu)
+- debootstrap with qemu-user-static for riscv64
+- RISC-V GRUB EFI or U-Boot
+- Test in rvemu / QEMU RISC-V
+
+**Build command** (when ready):
 ```bash
-# Install all dependencies (interactive)
-sudo ./install_deps.sh
-
-# Or manually:
-# sudo apt-get install live-build live-boot live-config grub-efi-amd64 ...
-
-# Build the ISO
-make iso        # or: ./iso/scripts/build_iso.sh
-
-# The ISO appears at:
-#   iso/build/tear-ix_jammy-amd64.iso
+make riscv
 ```
 
-### Quick Start (RISC-V)
-
-```bash
-make riscv      # Builds RISC-V variant using rvemu stubs
-```
-
----
-
-## Boot Proof (QEMU Verified)
-
-The ISO has been verified to boot fully in QEMU with OVMF UEFI firmware. The full boot chain is:
-
-1. **OVMF firmware** loads the El Torita EFI boot entry from the ISO
-2. **GRUB EFI** binary (BOOTX64.EFI) executes, displaying the TEAR-IX branded menu
-3. **GRUB** loads the kernel (`/live/vmlinuz`) and initramfs (`/live/initrd`)
-4. **Kernel** boots with command line: `root=/dev/ram0 rw init=/init console=ttyS0,115200n8`
-5. **Initramfs** unpacks as rootfs, kernel runs `/init`
-6. **TEAR-IX branded welcome** message displays with RPG fantasy color scheme
-7. **BusyBox shell** starts (ash, v1.30.1)
-
-### Boot Variants
-
-TEAR-IX ships three bootable variants, selectable from the GRUB menu:
-
-| Variant | Description | Kernel cmdline |
-|---------|-------------|----------------|
-| **Server** (default) | Headless, BusyBox init, terminal-only | `root=/dev/ram0 rw init=/init console=ttyS0,115200n8` |
-| **Desktop** | GUI, XFCE with RPG fantasy theming | `root=/dev/ram0 rw init=/init-gui console=ttyS0,115200n8` |
-| **RISC-V** | RISC-V port using rvemu stubs | `root=/dev/ram0 rw init=/init console=ttyS0,115200n8` |
-
-### QEMU Boot Test Command (No Graphics)
-
-```bash
-timeout 60 qemu-system-x86_64 \
-    -bios /usr/share/ovmf/OVMF.fd \
-    -cdrom ship/tear-ix_uefi.iso \
-    -m 512M \
-    -display none \
-    -nographic \
-    -no-reboot
-```
-
-### QEMU Test Command (With Graphics)
-
-```bash
-timeout 60 qemu-system-x86_64 \
-    -bios /usr/share/ovmf/OVMF.fd \
-    -cdrom ship/tear-ix_uefi.iso \
-    -m 512M \
-    -vga std \
-    -display vnc=:1 \
-    -serial file:/tmp/qemu_serial.log \
-    -no-reboot
-```
-
-### Expected Console Output
-
-```
-GNU GRUB  version 2.06
-...
-*TEAR-IX Live - Boot (tear-ix ; by tear-it co)
-...
-
-[    0.000000] Linux version 5.15.0-198-generic ...
-[    7.494009] Trying to unpack rootfs image as initramfs...
-[   11.948013] Run /init as init process
-
-  ============================================================
-  |                                                          |
-  |     TEAR-IX                                              |
-  |                                                          |
-  |      tear-ix ; by tear-it co                            |
-  |                                                          |
-  |     Version 00.00  |  Jammy Jellyfish                    |
-  |                                                          |
-  |     A lite Ubuntu 22.04 remix (RPG fantasy themed)       |
-  |                                                          |
-  ============================================================
-
-  Boot complete. Welcome to TEAR-IX.
-  root@tear-ix:~ 
-
-BusyBox v1.30.1 (Ubuntu 1:1.30.1-7ubuntu3.1) built-in shell (ash)
-Enter 'help' for a list of built-in commands.
-
-sh: can't access tty; job control turned off
-/ #
-```
-
-### Boot Verification Log
-
-Full kernel boot log captured from QEMU run (60s timeout):
-- Kernel version: 5.15.0-198-generic
-- Initramfs unpacks successfully (2148K freed)
-- `/init` script executes with TEAR-IX branding
-- BusyBox shell starts at `/ #` prompt
-- Console output confirms: `Run /init as init process` → branded banner → BusyBox shell
-
----
-
-## USB Installation
-
-The TEAR-IX ISO can be written directly to a USB drive using the included script. This replaces any existing content on the USB.
-
-### Install to USB
-
-**Requires root access (sudo).** Run from the TEAR-IX project directory:
-
-```bash
-# Find your USB device first
-lsblk
-
-# Write TEAR-IX to USB (replaces all data on the drive)
-sudo ./iso/scripts/install-tear-ix-usb.sh /dev/sdb
-
-# With verification
-sudo ./iso/scripts/install-tear-ix-usb.sh /dev/sdb --verify
-```
-
-Or via Makefile:
-```bash
-make usb DEVICE=/dev/sdb
-make usb DEVICE=/dev/sdb VERIFY=--verify
-```
-
-### Boot from USB
-
-1. Insert the USB drive
-2. Boot your machine and enter the firmware/UEFI boot menu (usually F12, Esc, or F2)
-3. Select the USB drive as the boot device
-4. The TEAR-IX GRUB menu will appear with options for:
-   - **Server** (headless, BusyBox init) - default
-   - **Desktop** (GUI, XFCE with RPG fantasy theming)
-   - **RISC-V** (RISC-V port using rvemu stubs)
-
----
-
-## Minimal Embedded Build
-
-For embedded/CLI use, TEAR-IX can be built as a ~15MB bootable image (vs 38MB for the full ISO). Uses EFI stub kernel (no GRUB) + minimal BusyBox initramfs.
-
-### Build
-
-```bash
-make minimal
-# or:
-./iso/scripts/build_minimal_embedded.sh
-```
-
-### Test
-
-```bash
-make minimal-test
-# or:
-./iso/scripts/test_minimal_embedded.sh
-```
-
-### Expected Output
-
-The minimal image boots directly to a BusyBox shell with TEAR-IX branding. No GRUB menu, no packages — just kernel + BusyBox.
-
-### Size Breakdown
-
-| Component | Size |
-|-----------|------|
-| Kernel (EFI stub) | ~12MB |
-| Initramfs (BusyBox) | ~2MB |
-| ESP image (FAT16) | ~4MB |
-| **Total** | **~15MB** |
-
-### Boot Command
-
-```bash
-qemu-system-x86_64 -bios /usr/share/ovmf/OVMF.fd \
-    -drive file=iso/build/minimal/tear-ix-minimal.img,format=raw \
-    -m 512M -nographic
-```
-
----
-
-## Relationship to RVLV_EMUL
-
-This project borrows heavily from the RVLV_EMUL project (`../1.RVEM/RVLV_EMUL/`).
-Specifically:
-
-- **rvemu stubs**: The RISC-V port reuses the syscall ABI, `spawn_elf` protocol,
-  and VirtIO/MMIO infrastructure from rvemu as the "stub" interface layer.
-- **prisc+x VM**: The `.pal` VM from RVLV_EMUL is referenced for any minimal
-  runtime needs on RISC-V (where full Linux isn't feasible).
-- **Bootstrap philosophy**: TEAR-IX does not depend on systemd; instead it uses
-  BusyBox init, mirroring RVLV_EMUL's "minimal dependencies" philosophy.
-- **HDLb0 / SFPGA**: The discrete FPGA emulator work is referenced for potential
-  future hardware-level customization of the boot process.
-
-See [docs/RVLV_LEARNINGS.md](docs/RVLV_LEARNINGS.md) for the full mapping of
-RVLV concepts to TEAR-IX.
-
----
-
-## Branding Concept
-
-> "tear-ix ; by tear-it co"
-
-The color palette is inspired by RPG visual elements:
-
-| Color | Hex | Symbolic Meaning |
-|-------|-----|-----------------|
-| Gold/Yellow | `#FFCC00` | Fairy dust, sunlight, rare loot |
-| Crimson Red | `#DC143C` | Health potions, battle, power |
-| Tan/Brown | `#D2B48C` | Parchment, leather, aged wood |
-| Royal Purple | `#9370DB` | Magic, arcane seals, mysticism |
-
-Key visual elements:
-- **Shield/seal motif** for the logo (circular badge design)
-- **Potion bottles** in the installer UI
-- **Quill pen** for text cursor and progress indicators
-- **Fairy dust sparkles** for splash animation
-
----
-
-## Reports & Monitoring
-
-TEAR-IX includes an automated reporting framework that generates HTML dashboards for build status, dependencies, and project roadmap.
-
-### Quick Status
-```bash
-./reports/status.sh          # CLI status summary
-```
-
-### Generate Reports
-```bash
-./reports/generate_reports.sh  # Creates/updates all HTML reports
-```
-
-### Auto-Monitor (Background)
-```bash
-./reports/monitor.sh &         # Watches source, auto-regenerates on changes
-```
-### Report Dashboard
-
-**Live at: https://tearitco.github.io/tear-ix/**
-
-Open `reports/index.html` in a browser for the dashboard linking to:
-
-| Report | Description |
-|--------|-------------|
-| **Roadmap** | 6-phase plan, 28 tasks with progress tracking |
-| **Dependencies** | System tools, live-build packages, branding assets |
-| **Build Status** | ISO inventory, boot test results, git history |
-
-Reports are timestamped and regenerated on each build/monitor cycle.
-
----
+## Known Issues
+
+| Issue | Status | Workaround |
+|-------|--------|------------|
+| live-build blocked by `linux-firmware` broken deps | 🔴 Blocked | Manual build scripts (`build_iso.sh`, `build_gui_v2.sh`) |
+| live-boot `switch_root` kernel panic | ✅ Fixed | Patched `9990-main.sh` to call `exec switch_root` |
+| live-config slow in QEMU | ⚠️ Known | Normal - faster on real hardware |
+| RISC-V not yet bootable | 🔄 In Progress | Stubs only |
+
+## Testing Checklist
+
+- [ ] UEFI boot in QEMU (x86_64)
+- [ ] GRUB menu appears with TEAR-IX colors
+- [ ] Headless variant → BusyBox shell
+- [ ] GUI variant → XFCE desktop, LightDM autologin
+- [ ] Network (NetworkManager)
+- [ ] Audio (PulseAudio)
+- [ ] Theme colors correct (Gold/Crimson/Tan/Purple)
+- [ ] USB write + boot on real hardware
 
 ## License
 
-See [LICENSE](LICENSE) file. TEAR-IX branding is original work by tear-it co.
-The underlying Ubuntu base retains its original license.
+MIT — See LICENSE file.
+
+## Links
+
+- Upstream: Ubuntu 22.04 (Jammy)
+- Base: debootstrap + live-boot + live-config
+- Desktop: XFCE 4.16 + LightDM
+- Emulation: QEMU + OVMF (x86_64), rvemu (RISC-V)
